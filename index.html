@@ -377,6 +377,19 @@
       gap: 10px;
     }
   }
+
+  /* Hamburger menu */
+  .menu-btn { width: 44px; height: 44px; padding: 10px; background: none; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .menu-btn span { display: block; height: 2px; width: 100%; background: #fff; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav-links { display: none; position: absolute; top: 100%; right: 64px; flex-direction: column; align-items: flex-start;
+    gap: 0; min-width: 240px; padding: 10px 0; background: rgba(0,0,0,0.92); }
+  .nav-links.open { display: flex; }
+  .nav-links a { width: 100%; padding: 12px 24px; font-size: 0.95rem; }
+  @media (max-width: 720px) { .nav-links { right: 24px; } }
 </style>
 <!-- seo:head -->
 <link rel="canonical" href="https://juliechasen.com/">
@@ -398,7 +411,8 @@
   <div class="hero" role="main">
     <nav>
       <a href="/" class="brand">Julie Chasen</a>
-      <div class="nav-links">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="nav-menu">
         <a href="/portfolio">Portfolio</a>
         <a href="/services">Consulting Services</a>
         <!-- CV LINK HIDDEN 2026-12-03: Julie asked to hide it, not delete it. /resume stays live. Restore: uncomment. -->
@@ -502,5 +516,14 @@
       </div>
     </div>
   </div>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('nav-menu');
+  function set(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!btn.contains(e.target) && !menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
 </body>
 </html>
