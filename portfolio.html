@@ -1059,6 +1059,40 @@
   .work-cover.cover-press-release     { background: #22395a; }   /* ink blue: press / media */
   .work-cover.cover-leads             { background: #2e5a47; }   /* forest green: lenders, capital */
   .work-cover.cover-brand-transition  { background: #8a4a3a; }   /* terracotta: brand rollout */
+
+  /* GitHub projects card (2026-12-22) */
+  .work-cover.cover-github {
+    background: #3d3450;   /* plum, alongside the teal / ink / forest / terracotta covers */
+    color: var(--white);
+    flex-direction: column; text-align: center; padding: 24px;
+  }
+  .work-cover.cover-github .stat-eyebrow {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 12px; font-weight: 600;
+  }
+  .work-cover.cover-github .stat-number {
+    font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; line-height: 1.05;
+  }
+  .gh-list { list-style: none; padding: 0; margin: 4px 0 18px; display: grid; gap: 9px; }
+  .gh-list li { font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
+  .gh-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .gh-list a:hover { border-bottom-color: var(--ink); }
+  .gh-list span::before { content: "— "; }
+  .github-card .gh-all { text-decoration: none; color: inherit; }
+  .github-card:hover .work-tag::after { transform: none; }
+  .github-card .gh-all:hover::after { transform: translateX(4px); }
+
+  /* "Results from my last role" banner on the lending card (2026-12-22) */
+  .work-cover .role-banner {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    background: #c58b2b; color: #fff;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    padding: 6px 12px; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
 </style>
 </head>
 
@@ -1117,21 +1151,6 @@
 
     <div class="work-grid">
 
-      <!-- CASE 3: National Commercial Lending Platform (hero proof) -->
-      <a href="/lending-platform" class="work-card">
-        <div class="work-cover cover-finance">
-          <span class="placeholder-label"></span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta">
-            <span>National Commercial Lending Platform</span>
-          </div>
-          <h3 class="work-title">Marketing for a lending platform as it grew from $103M to $1B+</h3>
-          <p class="work-desc">Joined a national commercial lending platform early and built the marketing function from the ground up, alongside a talented team, as cumulative financing volume grew from $103M in 2022 to over $1B in early 2026. Brand strategy, PR, investor collateral, digital marketing, and campaign execution.</p>
-          <span class="work-tag">View the project</span>
-        </div>
-      </a>
-
       <!-- CASE 5: CRE Brokerage Systems -->
       <a href="/cre-collateral" class="work-card">
         <div class="work-cover cover-mm">
@@ -1160,6 +1179,22 @@
           <h3 class="work-title">Strategy that preserved brand equity</h3>
           <p class="work-desc">When the parent organization rebranded every sub-brand, a division I led marketing for was on the path to a full name change and a new logo. I proposed an alternative — preserving the identity, protecting years of brand equity, and driving 35× website growth right through the transition.</p>
           <span class="work-tag">See the case study + the pitch</span>
+        </div>
+      </a>
+
+      <!-- CASE 3: National Commercial Lending Platform (hero proof). Moved to row 2 with a "last role" banner, 2026-12-22; it was the first card. -->
+      <a href="/lending-platform" class="work-card">
+        <div class="work-cover cover-finance">
+          <span class="role-banner">Results from my last role</span>
+          <span class="placeholder-label"></span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span>National Commercial Lending Platform</span>
+          </div>
+          <h3 class="work-title">Marketing for a lending platform as it grew from $103M to $1B+</h3>
+          <p class="work-desc">Joined a national commercial lending platform early and built the marketing function from the ground up, alongside a talented team, as cumulative financing volume grew from $103M in 2022 to over $1B in early 2026. Brand strategy, PR, investor collateral, digital marketing, and campaign execution.</p>
+          <span class="work-tag">View the project</span>
         </div>
       </a>
 
@@ -1292,6 +1327,31 @@
           <span class="work-tag">See the before &amp; after</span>
         </div>
       </a>
+
+      <!-- GITHUB PROJECTS card (2026-12-22): Julie's public repos, descriptions shortened from each repo's own
+           GitHub description. Each project links to its repo, so this is a div, not an <a>.
+           To hide: wrap this block in <template>. -->
+      <div class="work-card github-card">
+        <div class="work-cover cover-github">
+          <span class="stat-eyebrow">GitHub · 6 public projects</span>
+          <span class="stat-number">Built with AI</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span>AI Builds</span><span class="dot">·</span><span>Open Source</span>
+          </div>
+          <h3 class="work-title">Things I built with AI</h3>
+          <ul class="gh-list">
+            <li><a href="https://github.com/juliechasen-cyber/regintel-ai" target="_blank" rel="noopener"><strong>RegIntel AI</strong></a> <span>RAG for U.S. banking regulatory research, with page-exact citations</span></li>
+            <li><a href="https://github.com/juliechasen-cyber/cre-northstar" target="_blank" rel="noopener"><strong>CRE Northstar</strong></a> <span>upload an OM, get 12 deal-marketing outputs</span></li>
+            <li><a href="https://github.com/juliechasen-cyber/cre-press-release-generator" target="_blank" rel="noopener"><strong>CRE Press Release Generator</strong></a> <span>a wire-format release in about a minute, Next.js + Claude</span></li>
+            <li><a href="https://github.com/juliechasen-cyber/cpace-finder" target="_blank" rel="noopener"><strong>C-PACE Finder</strong></a> <span>free 50-state program finder, every rule sourced and dated</span></li>
+            <li><a href="https://github.com/juliechasen-cyber/the-harmony-finder" target="_blank" rel="noopener"><strong>The Harmony Finder</strong></a> <span>record one voice, get harmony parts in the browser</span></li>
+            <li><a href="https://github.com/juliechasen-cyber/starter-session-audit" target="_blank" rel="noopener"><strong>Starter Session Audit</strong></a> <span>an open-source Claude Code skill</span></li>
+          </ul>
+          <a class="work-tag gh-all" href="https://github.com/juliechasen-cyber" target="_blank" rel="noopener">See all on GitHub</a>
+        </div>
+      </div>
 
       <!-- HIDDEN 2026-09-14: video-samples work-grid card, at Julie's request.
            Nothing deleted — the <template> wrapper below keeps the markup but renders nothing.
