@@ -1051,6 +1051,14 @@
   footer .mono { color: var(--ink-soft); }
   footer a { color: var(--ink-soft); text-decoration: none; }
   footer a:hover { color: var(--rust); }
+
+
+  /* Card colors (2026-12-22), a muted palette that sits with the Serum card's teal, blush and amber.
+     To go back to all-black covers, delete this block. */
+  .work-cover.cover-brand-integration { background: #1f4a52; }   /* deep teal: brand strategy */
+  .work-cover.cover-press-release     { background: #22395a; }   /* ink blue: press / media */
+  .work-cover.cover-leads             { background: #2e5a47; }   /* forest green: lenders, capital */
+  .work-cover.cover-brand-transition  { background: #8a4a3a; }   /* terracotta: brand rollout */
 </style>
 </head>
 
@@ -1085,7 +1093,7 @@
     <div class="hero-meta">
       <div class="meta-item">
         <span class="mono">Currently</span>
-        <span class="value">Freelancing</span>
+        <span class="value">Consulting</span>
       </div>
       <div class="meta-item">
         <span class="mono">Based in</span>
@@ -1139,6 +1147,7 @@
         </div>
       </a>
 
+
       <!-- CASE 7: Bayview Brand Integration (Corporate Rebrand Leadership) -->
       <a href="/bayview-brand-integration" class="work-card">
         <div class="work-cover cover-brand-integration">
@@ -1176,7 +1185,6 @@
       <a href="/deal-leads" class="work-card">
         <div class="work-cover cover-leads">
           <span class="live-badge">Service · Taking Clients</span>
-          <span class="stat-eyebrow">Delivered monthly</span>
           <span class="stat-number">Deal Leads for<br>CRE Lenders</span>
           <span class="stat-sub">Researched, qualified, and sent to your inbox.</span>
         </div>
@@ -1190,7 +1198,8 @@
         </div>
       </a>
 
-      <!-- CASE 4: TFP Donation Portal -->
+      <!-- CASE 4: TFP Donation Portal — HIDDEN 2026-12-22 at Julie's request. Restore: delete the <template> line and its </template> below. -->
+      <template data-hidden-since="2026-12-22" data-what="tfp-donation-portal-card">
       <a href="/tfp-portal" class="work-card">
         <div class="work-cover cover-tfp-portal">
           <span class="stat-eyebrow">Platform-Layer Fees</span>
@@ -1207,6 +1216,7 @@
           <span class="work-tag">View the project + live form</span>
         </div>
       </a>
+      </template>
 
       <!-- CASE 10: Brand Transition — Multi-Office Brokerage -->
       <a href="/brand-transition" class="work-card">
@@ -1329,7 +1339,7 @@
       </div>
 
       <div class="about-body">
-        <p>I'm a marketing leader with 15+ years of experience helping organizations grow through strategic marketing, business development, brand development, and digital innovation. Throughout my career, I've partnered with founders, executives, and business owners to develop marketing strategies that increase visibility, strengthen brand positioning, generate new business opportunities, and drive measurable growth.</p>
+        <p>I'm a marketing leader helping organizations grow through strategic marketing, business development, brand development, and digital innovation. Throughout my career, I've partnered with founders, executives, and business owners to develop marketing strategies that increase visibility, strengthen brand positioning, generate new business opportunities, and drive measurable growth.</p>
       </div>
     </div>
   </div>

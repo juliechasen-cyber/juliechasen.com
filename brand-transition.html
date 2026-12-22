@@ -171,10 +171,14 @@
     overflow: hidden;
     background: var(--white);
   }
-  .lineage-parent img {
-    display: block; width: 100%;
-    height: 170px; object-fit: cover; object-position: center;
+  /* Red band + vector monogram (2026-12-22): replaces the stretched kw-monogram-red.png, which blurred
+     at full width. Restore: point the img back at kw-monogram-red.png and use the old cover-fit rule. */
+  .lineage-parent {
+    background: #bd272a;
+    height: 170px;
+    display: flex; align-items: center; justify-content: center;
   }
+  .lineage-parent img { display: block; height: 72px; width: auto; }
   .lineage-caption {
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.72rem; letter-spacing: 0.12em;
@@ -340,7 +344,7 @@
     <div class="brand-lineage">
       <div class="lineage-caption">The identity everything moved onto</div>
       <div class="lineage-parent">
-        <img src="images/brand-transition/kw-monogram-red.png" alt="Keller Williams monogram, reversed white on brand red" />
+        <img src="images/brand-transition/kw-monogram.svg" alt="Keller Williams monogram, reversed white on brand red" />
       </div>
       <div class="lineage-swap">
         <div class="lineage-item">
